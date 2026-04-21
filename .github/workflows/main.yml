@@ -1,0 +1,21 @@
+name: 构建部署
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 等待延时（耗时长）
+        run: sleep 120
+      - name: 安装依赖
+        run: echo 安装完成
+      - name: 构建
+        run: echo 构建成功
+      - name: 部署
+        run: echo 部署完成
